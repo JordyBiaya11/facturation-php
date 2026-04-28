@@ -1,0 +1,17 @@
+# Fichiers sensibles
+*.log
+*.env
+
+# Fichiers de configuration locaux
+config/database.local.php
+
+# Fichiers de XAMPP
+xampp/
+
+# Fichiers temporaires
+temp/
+*.tmp
+
+# Fichiers système
+.DS_Store
+Thumbs.db

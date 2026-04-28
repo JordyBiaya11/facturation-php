@@ -14,7 +14,7 @@ $factures = $db->query($query)->fetchAll(PDO::FETCH_ASSOC);
 
 <h2>Liste des Factures</h2>
 
-<table>
+<table class="data-table">
     <thead>
         <tr>
             <th>N° Facture</th>
@@ -22,23 +22,23 @@ $factures = $db->query($query)->fetchAll(PDO::FETCH_ASSOC);
             <th>Date</th>
             <th>Total</th>
             <th>Statut</th>
-            <th>Actions</th>
+            <th>Action</th>
         </tr>
     </thead>
     <tbody>
         <?php foreach($factures as $facture): ?>
         <tr>
-            <td><?php echo str_pad($facture['id'], 6, '0', STR_PAD_LEFT); ?></td>
-            <td><?php echo $facture['client_nom']; ?></td>
+            <td>#<?php echo str_pad($facture['id'], 6, '0', STR_PAD_LEFT); ?></td>
+            <td><?php echo htmlspecialchars($facture['client_nom']); ?></td>
             <td><?php echo date('d/m/Y', strtotime($facture['date_facture'])); ?></td>
             <td><?php echo number_format($facture['total'], 2); ?> €</td>
             <td>
-                <span style="color: <?php echo $facture['statut'] == 'payée' ? 'green' : 'red'; ?>">
-                    <?php echo strtoupper($facture['statut']); ?>
+                <span class="status-badge status-<?php echo $facture['statut']; ?>">
+                    <?php echo $facture['statut']; ?>
                 </span>
             </td>
             <td>
-                <a href="view_invoice.php?id=<?php echo $facture['id']; ?>" class="btn btn-sm btn-primary">Voir</a>
+                <a href="view_invoice.php?id=<?php echo $facture['id']; ?>" class="btn btn-primary">Voir</a>
             </td>
         </tr>
         <?php endforeach; ?>
